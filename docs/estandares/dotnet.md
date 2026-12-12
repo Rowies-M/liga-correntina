@@ -27,8 +27,14 @@ src/Liga.Api/
 tests/Liga.Api.Tests/
 ```
 
-- Minimal API. Cada recurso expone `MapEquipos(this WebApplication app)`.
-- `Program.cs` solo arma y registra; no tiene lógica.
+- Minimal API.
+- Los endpoints van en `Program.cs`, como `GET /equipos`, junto con los datos en memoria
+  y los records existentes, mientras `Program.cs` tenga 150 líneas o menos.
+- La migración a `Endpoints/` se hace solo cuando `Program.cs` supera las 150 líneas, no antes.
+  En ese caso, cada recurso expone `MapEquipos(this WebApplication app)`
+  y `Program.cs` solo arma y registra. Esa migración es una tarea aparte.
+- Las validaciones del endpoint van en funciones locales con nombre
+  (`ValidarPartido`), no dentro de la lambda.
 - Modelos como `record` inmutables.
 - Nullable activo: `int?` para goles de partidos sin jugar, nunca `-1`.
 - Sin dependencias NuGet nuevas.
